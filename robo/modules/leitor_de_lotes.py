@@ -1,0 +1,53 @@
+import pandas as pd
+import re
+
+
+def validador_de_cnpj(cnpj):
+    
+    peso01 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    peso02 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    # calculo do peso 1
+    for numero in range(12):
+        soma = sum(int(cnpj[numero]) * peso01[numero] for numero in range(12))
+    resto = soma % 11
+    if resto == 0 or resto == 1:
+        digito01 = 0
+    else:
+        digito01 = 11 - resto
+    # calculo do peso 2
+    for numero in range(13):
+        soma = sum(int(cnpj[numero]) * peso02[numero] for numero in range(13))
+    resto = soma % 11
+    if resto == 0 or resto == 1:
+        digito02 = 0
+    else:
+            digito02 = 11 - resto
+    cnpj_validador = f"{digito01}{digito02}"
+    print(cnpj_validador)
+    if cnpj[-2:] == f"{digito01}{digito02}":
+        return True
+    return False
+
+
+
+
+
+
+
+caminho = "/home/cadoni/Area de trabalho/prova_rpa_2sem_2026/dados/lotes"
+for i in range(1, 4):
+    globals()[f'lote_{i}'] = pd.read_csv(f"{caminho}/lote_0{i}.csv", sep=";")
+    cnpj = lote_1["cnpj_fornecedor"].to_list()
+
+for cnpjs in range(len(cnpj)):
+    cnpj_limpo = cnpj[cnpjs]
+    cnpj_limpo = cnpj_limpo.replace(".", "").replace("-", "").replace("/", "").strip()
+    if len(cnpj_limpo) != 14:
+        print(f"{cnpj_limpo} é inválido")
+        continue
+
+    if validador_de_cnpj(cnpj_limpo) == True:
+        print(f"{cnpj_limpo} é válido")
+    else:
+        print(f"{cnpj_limpo} é inválido")
+
