@@ -1,0 +1,38 @@
+import pandas as pd
+import re
+import logging
+from leitor_de_lotes import limpador_valor, validador_de_cnpj, leitor_de_data
+
+caminho = "/home/cadoni/Area de trabalho/prova_rpa_2sem_2026/dados/lotes"
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+
+logger = logging.getLogger(__name__)
+
+logger.debug("detalhe técnico")      
+logger.info("operação concluída")
+logger.warning("algo estranho")
+logger.error("falhou")
+
+def formatador_cnpj(cnpj):
+        cnpj_limpo = re.sub(r"[^0-9]", "", cnpj)
+        if len(cnpj_limpo) == 14:
+            cnpj_formatado = f"{cnpj_limpo[:2]}.{cnpj_limpo[2:5]}.{cnpj_limpo[5:8]}/{cnpj_limpo[8:12]}-{cnpj_limpo[12:]}"
+        return cnpj_formatado
+
+for i in range(1, 4):
+    lotes = pd.read_csv(f"{caminho}/lote_0{i}.csv", sep=";")
+    cnpjs_fornecedores = validador_de_cnpj(lotes[f"cnpj_fornecedor"].to_list())
+    valores = limpador_valor(lotes["valor"].to_list())
+    vencimentos = leitor_de_data(lotes["vencimento"].to_list())
+for i in range(1, 4):
+    df = pd.DataFrame({
+        "lote": f"lote_0{i}",
+        "id_pagamento": lotes["id_pagamento"].to_list(),
+        "cnpj_fornecedor": cnpjs_fornecedores,
+        "valor": valores,
+        "vencimento": vencimentos
+    })

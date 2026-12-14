@@ -1,1 +1,2 @@
 import os
+LIMITE_ALCADA = 10000.00
