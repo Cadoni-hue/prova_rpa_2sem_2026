@@ -11,12 +11,13 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-
-logger.debug("detalhe técnico")      
-logger.info("operação concluída")
-logger.warning("algo estranho")
-logger.error("falhou")
-
+lista_final = [
+    "lote_01",
+    "id_pagamento",
+    "cnpjs_fornecedores",
+    "valores",
+    "vencimentos",
+]
 def formatador_cnpj(cnpj):
         cnpj_limpo = re.sub(r"[^0-9]", "", cnpj)
         if len(cnpj_limpo) == 14:
@@ -28,11 +29,13 @@ for i in range(1, 4):
     cnpjs_fornecedores = validador_de_cnpj(lotes[f"cnpj_fornecedor"].to_list())
     valores = limpador_valor(lotes["valor"].to_list())
     vencimentos = leitor_de_data(lotes["vencimento"].to_list())
-for i in range(1, 4):
-    df = pd.DataFrame({
-        "lote": f"lote_0{i}",
-        "id_pagamento": lotes["id_pagamento"].to_list(),
-        "cnpj_fornecedor": cnpjs_fornecedores,
-        "valor": valores,
-        "vencimento": vencimentos
-    })
+    lista_final.append(
+        pd.DataFrame({
+            "lote": f"lote_0{i}",
+            "id_pagamento": lotes["id_pagamento"].to_list(),
+            "cnpj_fornecedor": cnpjs_fornecedores[0:-1],
+            "valor": valores,
+            "vencimento": vencimentos
+        })
+    )
+print (lista_final)
