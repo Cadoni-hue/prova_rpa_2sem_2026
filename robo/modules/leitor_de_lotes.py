@@ -47,7 +47,14 @@ def validador_de_cnpj(cnpj):
     return False
 
 
-
+def leitor_de_data(data):
+    if len(data) != 8:
+        return None
+    if data[4:5] == "-":
+        data = re.sub(r"[^0-9]", "", data)
+        return f"{data[6:8]}/{data[4:6]}/{data[0:4]}"
+    data = re.sub(r"[^0-9]", "", data)
+    return f"{data[0:2]}/{data[2:4]}/{data[4:8]}"
 
 
 
@@ -75,3 +82,9 @@ for cnpjs in range(len(cnpj)):
     
 valores = [limpador_valor(str(valor)) for valor in valores]
 print(valores)
+
+
+    # Leitor de datas
+datas = lote_1["vencimento"].to_list()
+datas = [leitor_de_data(str(data)) for data in datas]
+print(datas)
