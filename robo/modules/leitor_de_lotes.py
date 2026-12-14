@@ -2,6 +2,24 @@ import pandas as pd
 import re
 
 
+def limpador_valor (valor):
+    if valor == "nan" or valor is None:
+        return None
+
+    valor = str(valor).replace("R$", "").replace(" ", "")
+    valor = valor.strip()
+    
+    if "," in valor and "." in valor:
+        if valor.rfind(",") > valor.rfind("."):
+            valor = valor.replace(".", "")
+            valor = valor.replace(",", ".")
+        else:
+            valor = valor.replace(",", "")
+
+    elif "," in valor:
+        valor = valor.replace(",", ".")
+    return (f"{float(valor):,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
+
 def validador_de_cnpj(cnpj):
     
     peso01 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
@@ -50,4 +68,10 @@ for cnpjs in range(len(cnpj)):
         print(f"{cnpj_limpo} é válido")
     else:
         print(f"{cnpj_limpo} é inválido")
+    
 
+    # Leitor de valores
+    valores = lote_1["valor"].to_list()
+    
+valores = [limpador_valor(str(valor)) for valor in valores]
+print(valores)
