@@ -1,6 +1,6 @@
 import pandas as pd
 import re
-LIMITE_ALCADA = 10000.00
+from config import LIMITE_ALCADA
 
 def limpador_valor (valor):
     lista_nova = []

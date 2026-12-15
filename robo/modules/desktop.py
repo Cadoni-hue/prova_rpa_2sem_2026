@@ -3,7 +3,7 @@ import pandas as pd
 import re
 py.FAILSAFE = True
 py.PAUSE = 1.5
-caminho = "/home/cadoni/Area de trabalho/prova_rpa_2sem_2026/robo/saida/lote_resultado.csv"
+caminho = "prova_rpa_2sem_2026/robo/saida/lote_resultado.csv"
 
 def converte_valor(valor): 
     valor = valor.replace('.','')

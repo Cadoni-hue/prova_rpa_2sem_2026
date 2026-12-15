@@ -4,8 +4,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions  as EC
 from selenium.webdriver.common.action_chains import ActionChains
-USUARIO_PORTAL = "robo.contas"
-SENHA_PORTAL = "Rpa@2026"
+
+from config import (USUARIO_PORTAL, SENHA_PORTAL)
+
 
 def inicia_selenium():
     options = Options()
