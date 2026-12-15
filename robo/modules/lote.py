@@ -25,25 +25,26 @@ def formatador_cnpj(cnpj):
         if len(cnpj_limpo) == 14:
             cnpj_formatado = f"{cnpj_limpo[:2]}.{cnpj_limpo[2:5]}.{cnpj_limpo[5:8]}/{cnpj_limpo[8:12]}-{cnpj_limpo[12:]}"
         return cnpj_formatado
-    
-for i in range(1, 4):
-    lotes = pd.read_csv(f"{caminho}/lote_0{i}.csv", sep=";")
-    cnpjs_fornecedores = validador_de_cnpj(lotes[f"cnpj_fornecedor"].to_list())
-    valores = limpador_valor(lotes["valor"].to_list())
-    vencimentos = leitor_de_data(lotes["vencimento"].to_list())
 
-    lista_final.append(
-        pd.DataFrame({
-            "lote": f"lote_0{i}",
-            "id": lotes["id_pagamento"].to_list(),
-            "cnpj": cnpjs_fornecedores,
-            "valor": valores,
-            "vencimento": vencimentos
-            })
+def inicia_script():    
+    for i in range(1, 4):
+        lotes = pd.read_csv(f"{caminho}/lote_0{i}.csv", sep=";")
+        cnpjs_fornecedores = validador_de_cnpj(lotes[f"cnpj_fornecedor"].to_list())
+        valores = limpador_valor(lotes["valor"].to_list())
+        vencimentos = leitor_de_data(lotes["vencimento"].to_list())
+
+        lista_final.append(
+            pd.DataFrame({
+                "lote": f"lote_0{i}",
+                "id": lotes["id_pagamento"].to_list(),
+                "cnpj": cnpjs_fornecedores,
+                "valor": valores,
+                "vencimento": vencimentos
+                })
+        )
+    df = pd.concat(lista_final, ignore_index=True)
+    df.to_csv(
+        "robo/saida/lote_resultado.csv",
+        columns=["lote","id","cnpj","valor","vencimento"]
+
     )
-df = pd.concat(lista_final, ignore_index=True)
-df.to_csv(
-    "robo/saida/lote_resultado.csv",
-    columns=["lote","id","cnpj","valor","vencimento"]
-
-)

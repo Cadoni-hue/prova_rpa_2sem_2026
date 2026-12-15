@@ -29,3 +29,5 @@ ARQUIVO_LOTE_RESULTADO = PASTA_SAIDA / "lote_resultado.csv"
 ARQUIVO_RELATORIO = PASTA_SAIDA / "relatorio_faturas.xlsx"
 ARQUIVO_LANCAMENTOS = PASTA_SAIDA / "lancamentos_erp.csv"
 LIMITE_ALCADA = 10000.00
+USUARIO_PORTAL = "robo/.env.example"
+SENHA_PORTAL = "robo/.env.example"
