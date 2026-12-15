@@ -29,10 +29,10 @@ def limpador_valor (valor):
             continue
         if float(valor_atual) < 0:
             STATUS.append("ERRO_CRITICO")
+            lista_nova.append(f"{float(valor_atual):,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
             continue
         else:
             lista_nova.append(f"{float(valor_atual):,.2f}".replace(",", "X").replace(".", ",").replace("X", "."))
-    lista_nova.append(STATUS)
     return lista_nova
 
 def validador_de_cnpj(cnpj):
@@ -72,9 +72,8 @@ def validador_de_cnpj(cnpj):
         else:
             lista_nova.append(f"{cnpj_limpo}")
             STATUS.append("Rejeitado Cadastro")
-    lista_nova.append(STATUS)
-    print (lista_nova)
-    return lista_nova
+
+    return lista_nova 
         
 def data_diferente(data_nova):
     return f"{data_nova[6:8]}/{data_nova[4:6]}/{data_nova[0:4]}"
@@ -90,6 +89,5 @@ def leitor_de_data(data):
             lista_nova.append(data_nova)
             continue
         data_nova = re.sub(r"[^0-9]", "", data[i])
-        data_nova = f"{data_nova[0:2]}/{data_nova[2:4]}/{data_nova[4:8]}"
-        lista_nova.append(data_nova)
+        lista_nova.append( f"{data_nova[0:2]}/{data_nova[2:4]}/{data_nova[4:8]}")
     return lista_nova
