@@ -12,13 +12,7 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-lista_final = [
-    "lote_01",
-    "id_pagamento",
-    "cnpjs_fornecedores",
-    "valores",
-    "vencimentos",
-]
+lista_final = []
 def validador(caminho_excel,cnpjs_fornecedores):
     excel = pd.read_excel(caminho_excel)
     cnpj = excel["documento"]
@@ -41,9 +35,15 @@ for i in range(1, 4):
     lista_final.append(
         pd.DataFrame({
             "lote": f"lote_0{i}",
-            "id_pagamento": lotes["id_pagamento"].to_list(),
-            "cnpj_fornecedor": cnpjs_fornecedores,
+            "id": lotes["id_pagamento"].to_list(),
+            "cnpj": cnpjs_fornecedores,
             "valor": valores,
             "vencimento": vencimentos
             })
     )
+df = pd.concat(lista_final, ignore_index=True)
+df.to_csv(
+    "robo/saida/lote_resultado.csv",
+    columns=["lote","id","cnpj","valor","vencimento"]
+
+)
